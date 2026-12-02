@@ -5,7 +5,7 @@
 
 using namespace std;
 
-bool input_string_manual(std::string &text) {
+bool input_string_manual(string &text) {
     cout << "Введите текст:\n";
     string new_text;
     getline(cin, new_text);
@@ -19,7 +19,7 @@ bool input_string_manual(std::string &text) {
     }
 }
 
-bool input_string_file(std::string &text) {
+bool input_string_file(string &text) {
     string new_text;
     string file_name;
     cout << "Введите имя файла (файл должен лежать в одной папке с программой):\n";

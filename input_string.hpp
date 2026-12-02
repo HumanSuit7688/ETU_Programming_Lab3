@@ -1,6 +1,8 @@
 #pragma once
 #include <string>
 
-bool input_string_manual(std::string &text);
+using namespace std;
 
-bool input_string_file(std::string &text);
+bool input_string_manual(string &text);
+
+bool input_string_file(string &text);
