@@ -3,21 +3,7 @@ using namespace std;
 #include <string>
 #include <sstream>
 #include "edit_string.hpp"
-
-
-bool is_alpha(char c) {
-    bool check = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
-    return check;
-}
-
-bool is_digit(char c) {
-    bool check = c >= '0' && c <= '9';
-    return check;
-}
-
-bool is_punctuation(char c) {
-    return (c == '.' || c == ',' || c == '!' || c == '?' || c == ':' || c == ';');
-}
+#include "base_functions.hpp"
 
 void delete_extra_spaces(string &text) {
     ostringstream oss;

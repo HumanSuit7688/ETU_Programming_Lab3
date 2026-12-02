@@ -1,8 +1,10 @@
 #include <iostream>
 #include <string>
 #include <limits>
+#include <vector>
 #include "input_string.hpp"
 #include "edit_string.hpp"
+#include "words.hpp"
 
 
 void edit_menu(string &text) {
@@ -52,6 +54,76 @@ void edit_menu(string &text) {
 
         }
     
+    }
+}
+
+
+void selection_words_menu(string text) {
+    int choice = -1;
+    std::vector<std::string> words = get_words(text);
+
+    std::cout << "\n===== Выборка слов =====\n"
+              << "1 - Слова в обратном порядке\n"
+              << "2 - Слова в алфавитном порядке\n"
+              << "3 - Слова без цифр\n"
+              << "4 - Слова, в которых есть одинаковые буквы\n"
+              << "5 - Слова, в которых первая буква повторяется\n"
+              << "6 - Слова, в которых: только буквы >> только цифры >> вместе\n"
+              << "0 - Выйти\n";
+
+    while(choice != 0) {
+        std::cout << "\nКоманда: ";
+        
+        if (!(std::cin >> choice)) {
+            if (std::cin.eof()) {
+                break;
+            }
+            std::cin.clear();
+            std::cin.ignore(10000, '\n');
+            std::cout << "Ошибка: введите номер пункта меню.\n";
+            continue;
+        }
+
+        switch (choice) {
+            case 1: {
+                std::cout << "Слова в обратном порядке:\n";
+                print_words_reverse(words);
+                break;
+            }
+            case 2: {
+                std::cout << "Слова в алфавитном порядке\n";
+                print_words_alphabet(words);
+                break;
+            }
+            case 3: {
+                std::cout << "Слова без цифр\n";
+                print_words_without_digit(words);
+                break;
+            }
+            case 4: {
+                std::cout << "Слова, в которых есть одинаковые буквы\n";
+                print_words_same_letters(words);
+                break;
+            }
+            case 5: {
+                std::cout << "Слова, в которых первая буква повторяется\n";
+                print_words_first_letter_repeat(words);
+                break;
+            }
+            case 6: {
+                std::cout << "Слова, в которых: только буквы >> только цифры >> вместе\n";
+                print_words_with_letters_digits_all(words);
+                break;
+            }
+            case 0: {
+                break;
+            }
+            default: {
+                std::cout << "Такого пункта меню нет\n";
+                break;
+            }
+
+        }
     }
 }
 
@@ -117,6 +189,16 @@ int main() {
             case 4: {
                 if(string_initialized) {
                     edit_menu(text);
+                    print_main_menu();
+                }
+                else {
+                    std::cout << "Ошибка: строка ещё не создана\n";
+                }
+                break;
+            }
+            case 5: {
+                if(string_initialized) {
+                    selection_words_menu(text);
                     print_main_menu();
                 }
                 else {
