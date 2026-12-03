@@ -2,11 +2,13 @@
 #include <string>
 #include <limits>
 #include <vector>
-#include "input_string.hpp"
-#include "edit_string.hpp"
+#include "string_utils.hpp"
 #include "words.hpp"
 #include "search.hpp"
 #include "individual_task.hpp"
+
+using std::cout;
+using std::string;
 
 
 void edit_menu(string &text) {
