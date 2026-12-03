@@ -88,32 +88,117 @@ void selection_words_menu(string text) {
         switch (choice) {
             case 1: {
                 std::cout << "Слова в обратном порядке:\n";
-                print_words_reverse(words);
+                std::vector<std::string> new_words = get_words_reverse(words);
+                print_words(new_words);
                 break;
             }
             case 2: {
                 std::cout << "Слова в алфавитном порядке\n";
-                print_words_alphabet(words);
+                std::vector<std::string> new_words = get_words_sorted(words);
+                print_words(new_words);
                 break;
             }
             case 3: {
                 std::cout << "Слова без цифр\n";
-                print_words_without_digit(words);
+                std::vector<std::string> new_words = get_words_without_digit(words);
+                print_words(new_words);
                 break;
             }
             case 4: {
                 std::cout << "Слова, в которых есть одинаковые буквы\n";
-                print_words_same_letters(words);
+                std::vector<std::string> new_words = get_words_same_letters(words);
+                print_words(new_words);
                 break;
             }
             case 5: {
                 std::cout << "Слова, в которых первая буква повторяется\n";
-                print_words_first_letter_repeat(words);
+                std::vector<std::string> new_words = get_words_first_letter_repeat(words);
+                print_words(new_words);
                 break;
             }
             case 6: {
                 std::cout << "Слова, в которых: только буквы >> только цифры >> вместе\n";
                 print_words_with_letters_digits_all(words);
+                break;
+            }
+            case 0: {
+                break;
+            }
+            default: {
+                std::cout << "Такого пункта меню нет\n";
+                break;
+            }
+
+        }
+    }
+}
+
+
+void transformation_word_menu(string text){
+    int choice = -1;
+    std::vector<std::string> words = get_words(text);
+
+    std::cout << "\n===== Преобразования слов =====\n"
+              << "1 - Заменить во всех словах первую букву на прописную\n"
+              << "2 - Вывести количество символов в каждом слове\n"
+              << "3 - Удалить из всех слов заданный пользователем набор букв и (или) цифр\n"
+              << "4 - Заменить во всех словах цифры на буквы латинского алфавита\n"
+              << "5 - Переместить все цифры, содержащиеся в словах, в конец слов\n"
+              << "6 - Вывести все слова исходной последовательности вертикально\n"
+              << "7 - Вывести все слова последовательности в две или три колонки\n"
+              << "0 - Выйти\n";
+
+    while(choice != 0) {
+        std::cout << "\nКоманда: ";
+        
+        if (!(std::cin >> choice)) {
+            if (std::cin.eof()) {
+                break;
+            }
+            std::cin.clear();
+            std::cin.ignore(10000, '\n');
+            std::cout << "Ошибка: введите номер пункта меню.\n";
+            continue;
+        }
+
+        switch (choice) {
+            case 1: {
+                std::cout << "Первая буква прописная:\n";
+                std::vector<std::string> new_words = get_replaced_first_letter_to_uppercase(words);
+                print_words(new_words);
+                break;
+            }
+            case 2: {
+                std::cout << "Количества символов в слове:\n";
+                print_len_words(words);
+                break;
+            }
+            case 3: {
+                std::cout << "Введите набор запрещенных символов(без пробелов):\n";
+                std::string antipattern;
+                std::cin >> antipattern;
+                std::vector<std::string> new_words = get_deleted_specified_chars_from_words(words, antipattern);
+                print_words(new_words);
+                break;
+            }
+            case 4: {
+                std::cout << "Цифры сменены на буквы:\n";
+                std::vector<std::string> new_words = get_replaced_digit_alpha(words);
+                print_words(new_words);
+                break;
+            }
+            case 5: {
+                std::cout << "Цифры перемещены в конец:\n";
+                std::vector<std::string> new_words = get_moved_digit_to_end(words);
+                print_words(new_words);
+                break;
+            }
+            case 6: {
+                print_words_vertivally(words);
+                break;
+            }
+            case 7: {
+                print_words_colums(words);
                 break;
             }
             case 0: {
@@ -213,9 +298,9 @@ int main() {
         std::cout << "\nКоманда: ";
 
         if (!(std::cin >> choice)) {
-            if (std::cin.eof()) {
-                break;
-            }
+            // if (std::cin.eof()) {
+            //     break;
+            // }
             std::cin.clear();
             std::cin.ignore(10000, '\n');
             std::cout << "Ошибка: введите номер пункта меню.\n";
@@ -266,6 +351,13 @@ int main() {
                 break;
             }
             case 6: {
+                if(string_initialized) {
+                    transformation_word_menu(text);
+                    print_main_menu();
+                }
+                else {
+                    std::cout << "Ошибка: строка ещё не создана\n";
+                }
                 break;
             }
             case 7: {
