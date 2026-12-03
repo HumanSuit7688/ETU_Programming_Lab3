@@ -5,6 +5,7 @@
 #include "input_string.hpp"
 #include "edit_string.hpp"
 #include "words.hpp"
+#include "search.hpp"
 
 
 void edit_menu(string &text) {
@@ -128,6 +129,64 @@ void selection_words_menu(string text) {
 }
 
 
+void search_menu(string text, string pattern) {
+    std::vector<int> find_id;
+    int choice = -1;
+    std::cout << "\n===== Поиск подстроки =====\n"
+              << "1 - Наивный поиск\n"
+              << "2 - Алгоритм Кнута-Морриса-Пратта\n"
+              << "3 - Алгоритм Бойера-Мура\n"
+              << "0 - Выйти\n";
+    
+    while(choice != 0) {
+        std::cout << "\nКоманда: ";
+        
+        if (!(std::cin >> choice)) {
+            if (std::cin.eof()) {
+                break;
+            }
+            std::cin.clear();
+            std::cin.ignore(10000, '\n');
+            std::cout << "Ошибка: введите номер пункта меню.\n";
+            continue;
+        }
+
+        switch (choice) {
+            case 1: {
+                find_id = naive_search(text, pattern);
+                break;
+            }
+            case 2: {
+                find_id = KMP_search(text, pattern);
+                break;
+            }
+            case 3: {
+                find_id = BM_search(text, pattern);
+                break;
+            }
+            case 0: {
+                break;
+            }
+            default:{
+                std::cout << "Такого пункта меню нет.\n";
+                break;
+            }
+        }
+        if (!find_id.empty()) {
+            std::cout << "Найденные позиции подстроки:\n";
+            for(int id : find_id) {
+                std::cout << id << ' ';
+            }
+            std::cout << '\n';
+        }
+        else {
+            std::cout << "Подстрока не найдена\n";
+        }
+    }
+    
+}
+
+
 void print_main_menu() {
     std::cout << "\n===== Главное меню =====\n"
               << "1 - Вввести строку вручную\n"
@@ -200,6 +259,27 @@ int main() {
                 if(string_initialized) {
                     selection_words_menu(text);
                     print_main_menu();
+                }
+                else {
+                    std::cout << "Ошибка: строка ещё не создана\n";
+                }
+                break;
+            }
+            case 6: {
+                break;
+            }
+            case 7: {
+                if(string_initialized) {
+                    std::string pattern;
+                    std::cout << "Введите подстроку:\n";
+                    std::getline(std::cin, pattern);
+                    if (!pattern.empty()) {
+                        search_menu(text, pattern);
+                        print_main_menu();
+                    }
+                    else {
+                        std::cout << "Ошибка: пустая подстрока\n";
+                    }
                 }
                 else {
                     std::cout << "Ошибка: строка ещё не создана\n";
