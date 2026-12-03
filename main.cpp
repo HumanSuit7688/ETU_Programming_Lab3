@@ -1,6 +1,7 @@
 #include <iostream>
 #include <string>
 #include <limits>
+#include <chrono>
 #include <vector>
 #include "string_utils.hpp"
 #include "words.hpp"
@@ -9,6 +10,9 @@
 
 using std::cout;
 using std::string;
+
+
+constexpr int SEARCH_REPETITIONS = 1000;
 
 
 void edit_menu(string &text) {
@@ -241,23 +245,53 @@ void search_menu(const std::string &text, const std::string &pattern) {
 
         switch (choice) {
             case 1: {
-                find_id = naive_search(text, pattern);
+                const auto start_naive = std::chrono::steady_clock::now();
+                for (int i = 0; i < SEARCH_REPETITIONS; i++) {
+                    find_id = naive_search(text, pattern);
+                }
+                const auto end_naive = std::chrono::steady_clock::now();
+                const std::chrono::duration<double, std::micro> elapsed_naive = end_naive - start_naive;
+
+                std::cout << "Среднее время (Наивный поиск): "
+                          << elapsed_naive.count() / SEARCH_REPETITIONS
+                          << " microseconds\n";
+
                 break;
             }
             case 2: {
-                find_id = KMP_search(text, pattern);
+                const auto start_KMP = std::chrono::steady_clock::now();
+                for (int i = 0; i < SEARCH_REPETITIONS; i++) {
+                    find_id = KMP_search(text, pattern);
+                }
+                const auto end_KMP = std::chrono::steady_clock::now();
+                const std::chrono::duration<double, std::micro> elapsed_KMP = end_KMP - start_KMP;
+
+                std::cout << "Среднее время (Алгоритм Кнута-Морриса-Пратта): "
+                          << elapsed_KMP.count() / SEARCH_REPETITIONS
+                          << " microseconds\n";
+
                 break;
             }
             case 3: {
-                find_id = BM_search(text, pattern);
+                const auto start_BM = std::chrono::steady_clock::now();
+                for (int i = 0; i < SEARCH_REPETITIONS; i++) {
+                    find_id = BM_search(text, pattern);
+                }
+                const auto end_BM = std::chrono::steady_clock::now();
+                const std::chrono::duration<double, std::micro> elapsed_BM = end_BM - start_BM;
+
+                std::cout << "Среднее время (Алгоритм Бойера-Мура): "
+                          << elapsed_BM.count() / SEARCH_REPETITIONS
+                          << " microseconds\n";
+
                 break;
             }
             case 0: {
-                break;
+                return;
             }
             default:{
                 std::cout << "Такого пункта меню нет.\n";
-                break;
+                continue;
             }
         }
         if (!find_id.empty()) {
