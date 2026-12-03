@@ -217,7 +217,7 @@ void transformation_word_menu(string text){
 }
 
 
-void search_menu(string text, string pattern) {
+void search_menu(const std::string &text, const std::string &pattern) {
     std::vector<int> find_id;
     int choice = -1;
     std::cout << "\n===== Поиск подстроки =====\n"

@@ -4,7 +4,7 @@
 #include "search.hpp"
 
 
-std::vector<int> naive_search(std::string text, std::string pattern) {
+std::vector<int> naive_search(const std::string &text, const std::string &pattern) {
     std::vector<int> results;
     int n = text.length();
     int m = pattern.length();
@@ -25,7 +25,7 @@ std::vector<int> naive_search(std::string text, std::string pattern) {
 }
 
 
-std::vector<int> build_pi_func(std::string pattern){
+std::vector<int> build_pi_func(const std::string &pattern){
     int m = pattern.length();
     std::vector<int> pi(m, 0);
     int j = 0;
@@ -44,7 +44,7 @@ std::vector<int> build_pi_func(std::string pattern){
 }
 
 
-std::vector<int> KMP_search(std::string text, std::string pattern) {
+std::vector<int> KMP_search(const std::string &text, const std::string &pattern) {
     std::vector<int> result;
     int n = text.length();
     int m = pattern.length();
@@ -74,7 +74,7 @@ std::vector<int> KMP_search(std::string text, std::string pattern) {
 }
 
 
-std::vector<int> build_shift_table(std::string pattern){
+std::vector<int> build_shift_table(const std::string &pattern){
     int m = pattern.length();
     std::vector<int> table(256, -1);
     for (int i = 0; i < m; i++) {
@@ -84,7 +84,7 @@ std::vector<int> build_shift_table(std::string pattern){
 }
 
 
-std::vector<int> BM_search(std::string text, std::string pattern) {
+std::vector<int> BM_search(const std::string &text, const std::string &pattern) {
     std::vector<int> result;
     int n = text.length();
     int m = pattern.length();
