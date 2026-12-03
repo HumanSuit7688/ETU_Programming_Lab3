@@ -6,6 +6,7 @@
 #include "edit_string.hpp"
 #include "words.hpp"
 #include "search.hpp"
+#include "individual_task.hpp"
 
 
 void edit_menu(string &text) {
@@ -281,7 +282,7 @@ void print_main_menu() {
               << "5 - Выборка слов\n"
               << "6 - Преобразование слов\n"
               << "7 - Поиск подстроки\n"
-              << "8 - Индивидуальное задание\n"
+              << "8 - Индивидуальное задание(Расстояние Левенштейна)\n"
               << "0 - Выйти\n";
 }
 
@@ -376,6 +377,15 @@ int main() {
                 else {
                     std::cout << "Ошибка: строка ещё не создана\n";
                 }
+                break;
+            }
+            case 8: {
+                std::string str1;
+                std::string str2;
+                std::cout << "Введите два слова через пробел:\n";
+                std::cin >> str1 >> str2;
+                int distance = Levenshtein_distance(str1, str2);
+                cout << "Расстояние Левенштейна: " << distance << '\n';
                 break;
             }
             case 0:{
