@@ -5,6 +5,10 @@
 
 
 std::vector<int> naive_search(const std::string &text, const std::string &pattern) {
+    if (pattern.empty()) {
+        return {};
+    }
+
     std::vector<int> results;
     int n = text.length();
     int m = pattern.length();
@@ -45,6 +49,10 @@ std::vector<int> build_pi_func(const std::string &pattern){
 
 
 std::vector<int> KMP_search(const std::string &text, const std::string &pattern) {
+    if (pattern.empty()) {
+        return {};
+    }
+
     std::vector<int> result;
     int n = text.length();
     int m = pattern.length();
@@ -85,6 +93,10 @@ std::vector<int> build_shift_table(const std::string &pattern){
 
 
 std::vector<int> BM_search(const std::string &text, const std::string &pattern) {
+    if (pattern.empty()) {
+        return {};
+    }
+
     std::vector<int> result;
     int n = text.length();
     int m = pattern.length();
