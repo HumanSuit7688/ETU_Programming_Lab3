@@ -7,42 +7,88 @@
 
 using namespace std;
 
-bool input_string_manual(string &text) {
+static bool is_valid_input_text(const string &text) {
+    int word_count = 0;
+    int word_length = 0;
+    char last_symbol = '\0';
+
+    for (char symbol : text) {
+        if (symbol != ' ') {
+            last_symbol = symbol;
+        }
+
+        if (is_alpha(symbol) || is_digit(symbol)) {
+            if (word_length == 0) {
+                word_count++;
+                if (word_count > 50) {
+                    cout << "Ошибка: в строке должно быть не больше 50 слов.\n";
+                    return false;
+                }
+            }
+            word_length++;
+            if (word_length > 10) {
+                cout << "Ошибка: слово должно содержать не больше 10 символов.\n";
+                return false;
+            }
+        }
+        else if (symbol == ' ' || is_punctuation(symbol)) {
+            word_length = 0;
+        }
+        else {
+            cout << "Ошибка: допустимы латинские буквы, цифры, пробелы и знаки . , ! ? : ;\n";
+            return false;
+        }
+    }
+
+    if (word_count == 0) {
+        cout << "Ошибка: в строке должно быть хотя бы одно слово.\n";
+        return false;
+    }
+    if (last_symbol != '.') {
+        cout << "Ошибка: в конце строки должна быть точка.\n";
+        return false;
+    }
+    return true;
+}
+
+
+bool input_string_manual(string &text, bool validate_format) {
     cout << "Введите текст:\n";
     string new_text;
-    getline(cin, new_text);
-    if (!new_text.empty()) {
-        text = new_text;
-        return true;
-    }
-    else {
+    if (!getline(cin, new_text) || new_text.empty()) {
         cout << "Ошибка: пустая строка\n";
         return false;
     }
+    if (validate_format && !is_valid_input_text(new_text)) {
+        return false;
+    }
+    text = new_text;
+    return true;
 }
 
 bool input_string_file(string &text) {
     string new_text;
     string file_name;
     cout << "Введите имя файла (файл должен лежать в одной папке с программой):\n";
-    getline(cin, file_name);
+    if (!getline(cin, file_name) || file_name.empty()) {
+        cout << "Ошибка: не указано имя файла.\n";
+        return false;
+    }
     ifstream input_file(file_name);
 
-    if (input_file.is_open()) {
-        getline(input_file, new_text);
-        if (!new_text.empty()) {
-            text = new_text;
-            return true;
-        }
-        else {
-            cout << "Ошибка: пустая строка\n";
-            return false;
-        }
-    }
-    else {
+    if (!input_file.is_open()) {
         cout << "Не удалось открыть файл для чтения!\n";
         return false;
     }
+    if (!getline(input_file, new_text) || new_text.empty()) {
+        cout << "Ошибка: пустая строка\n";
+        return false;
+    }
+    if (!is_valid_input_text(new_text)) {
+        return false;
+    }
+    text = new_text;
+    return true;
 }
 
 void delete_extra_spaces(string &text) {

@@ -17,8 +17,8 @@ void print_words(const std::vector<std::string> &words);
 void print_words_with_letters_digits_all(const std::vector<std::string> &words);
 
 void print_len_words(const std::vector<std::string> &words);
-void print_words_vertivally(const std::vector<std::string> &words);
-void print_words_colums(const std::vector<std::string> &words);
+void print_words_vertically(const std::vector<std::string> &words);
+void print_words_columns(const std::vector<std::string> &words);
 
 std::vector<std::string> get_replaced_first_letter_to_uppercase(std::vector<std::string> words);
 std::vector<std::string> get_deleted_specified_chars_from_words(std::vector<std::string> words, const std::string &antipattern);

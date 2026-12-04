@@ -39,12 +39,12 @@ void edit_menu(string &text) {
         switch (choice) {
             case 1: {
                 delete_extra_spaces(text);
-                std::cout << "Лишнние пробелы удалены\n";
+                std::cout << "Лишние пробелы удалены\n";
                 break;
             }
             case 2: {
                 delete_extra_signs(text);
-                std::cout << "Лишнние знаки удалены\n";
+                std::cout << "Лишние знаки удалены\n";
                 break;
             }
             case 3: {
@@ -176,12 +176,12 @@ void transformation_word_menu(const string &text){
                 break;
             }
             case 2: {
-                std::cout << "Количества символов в слове:\n";
+                std::cout << "Количество символов в каждом слове:\n";
                 print_len_words(words);
                 break;
             }
             case 3: {
-                std::cout << "Введите набор запрещенных символов(без пробелов):\n";
+                std::cout << "Введите набор удаляемых символов (без пробелов):\n";
                 std::string antipattern;
                 std::cin >> antipattern;
                 std::vector<std::string> new_words = get_deleted_specified_chars_from_words(words, antipattern);
@@ -201,11 +201,11 @@ void transformation_word_menu(const string &text){
                 break;
             }
             case 6: {
-                print_words_vertivally(words);
+                print_words_vertically(words);
                 break;
             }
             case 7: {
-                print_words_colums(words);
+                print_words_columns(words);
                 break;
             }
             case 0: {
@@ -311,15 +311,28 @@ void search_menu(const std::string &text, const std::string &pattern) {
 
 void print_main_menu() {
     std::cout << "\n===== Главное меню =====\n"
-              << "1 - Вввести строку вручную\n"
+              << "1 - Ввести строку вручную\n"
               << "2 - Ввести строку из файла\n"
               << "3 - Вывести строку\n"
               << "4 - Редактирование входного текста\n"
               << "5 - Выборка слов\n"
               << "6 - Преобразование слов\n"
               << "7 - Поиск подстроки\n"
-              << "8 - Индивидуальное задание(Расстояние Левенштейна)\n"
+              << "8 - Индивидуальное задание (расстояние Левенштейна)\n"
+              << "9 - Замерить поиск на произвольном тексте\n"
               << "0 - Выйти\n";
+}
+
+
+void search_with_input_pattern(const std::string &text) {
+    std::string pattern;
+    std::cout << "Введите подстроку:\n";
+    if (!std::getline(std::cin, pattern) || pattern.empty()) {
+        std::cout << "Ошибка: пустая подстрока\n";
+        return;
+    }
+    search_menu(text, pattern);
+    print_main_menu();
 }
 
 
@@ -399,16 +412,7 @@ int main() {
             }
             case 7: {
                 if(string_initialized) {
-                    std::string pattern;
-                    std::cout << "Введите подстроку:\n";
-                    std::getline(std::cin, pattern);
-                    if (!pattern.empty()) {
-                        search_menu(text, pattern);
-                        print_main_menu();
-                    }
-                    else {
-                        std::cout << "Ошибка: пустая подстрока\n";
-                    }
+                    search_with_input_pattern(text);
                 }
                 else {
                     std::cout << "Ошибка: строка ещё не создана\n";
@@ -425,6 +429,13 @@ int main() {
                 }
                 else {
                     std::cout << "Ошибка: не удалось прочитать два слова.\n";
+                }
+                break;
+            }
+            case 9: {
+                std::string benchmark_text;
+                if (input_string_manual(benchmark_text, false)) {
+                    search_with_input_pattern(benchmark_text);
                 }
                 break;
             }
