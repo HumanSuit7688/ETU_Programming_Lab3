@@ -23,7 +23,7 @@ void edit_menu(string &text) {
               << "3 - Исправить регистр букв\n"
               << "0 - Выйти\n";
 
-    while(choice != 0) {
+    while (true) {
         std::cout << "\nКоманда: ";
         
         if (!(std::cin >> choice)) {
@@ -31,7 +31,7 @@ void edit_menu(string &text) {
                 break;
             }
             std::cin.clear();
-            std::cin.ignore(10000, '\n');
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             std::cout << "Ошибка: введите номер пункта меню.\n";
             continue;
         }
@@ -53,7 +53,7 @@ void edit_menu(string &text) {
                 break;
             }
             case 0: {
-                break;
+                return;
             }
             default: {
                 std::cout << "Такого пункта меню нет\n";
@@ -66,7 +66,7 @@ void edit_menu(string &text) {
 }
 
 
-void selection_words_menu(string text) {
+void selection_words_menu(const string &text) {
     int choice = -1;
     std::vector<std::string> words = get_words(text);
 
@@ -79,7 +79,7 @@ void selection_words_menu(string text) {
               << "6 - Слова, в которых: только буквы >> только цифры >> вместе\n"
               << "0 - Выйти\n";
 
-    while(choice != 0) {
+    while (true) {
         std::cout << "\nКоманда: ";
         
         if (!(std::cin >> choice)) {
@@ -87,7 +87,7 @@ void selection_words_menu(string text) {
                 break;
             }
             std::cin.clear();
-            std::cin.ignore(10000, '\n');
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             std::cout << "Ошибка: введите номер пункта меню.\n";
             continue;
         }
@@ -129,7 +129,7 @@ void selection_words_menu(string text) {
                 break;
             }
             case 0: {
-                break;
+                return;
             }
             default: {
                 std::cout << "Такого пункта меню нет\n";
@@ -141,7 +141,7 @@ void selection_words_menu(string text) {
 }
 
 
-void transformation_word_menu(string text){
+void transformation_word_menu(const string &text){
     int choice = -1;
     std::vector<std::string> words = get_words(text);
 
@@ -155,7 +155,7 @@ void transformation_word_menu(string text){
               << "7 - Вывести все слова последовательности в две или три колонки\n"
               << "0 - Выйти\n";
 
-    while(choice != 0) {
+    while (true) {
         std::cout << "\nКоманда: ";
         
         if (!(std::cin >> choice)) {
@@ -163,7 +163,7 @@ void transformation_word_menu(string text){
                 break;
             }
             std::cin.clear();
-            std::cin.ignore(10000, '\n');
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             std::cout << "Ошибка: введите номер пункта меню.\n";
             continue;
         }
@@ -209,7 +209,7 @@ void transformation_word_menu(string text){
                 break;
             }
             case 0: {
-                break;
+                return;
             }
             default: {
                 std::cout << "Такого пункта меню нет\n";
@@ -230,7 +230,7 @@ void search_menu(const std::string &text, const std::string &pattern) {
               << "3 - Алгоритм Бойера-Мура\n"
               << "0 - Выйти\n";
     
-    while(choice != 0) {
+    while (true) {
         std::cout << "\nКоманда: ";
         
         if (!(std::cin >> choice)) {
@@ -238,7 +238,7 @@ void search_menu(const std::string &text, const std::string &pattern) {
                 break;
             }
             std::cin.clear();
-            std::cin.ignore(10000, '\n');
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             std::cout << "Ошибка: введите номер пункта меню.\n";
             continue;
         }
@@ -331,15 +331,15 @@ int main() {
 
     print_main_menu();
 
-    while(choice != 0) {
+    while (true) {
         std::cout << "\nКоманда: ";
 
         if (!(std::cin >> choice)) {
-            // if (std::cin.eof()) {
-            //     break;
-            // }
+            if (std::cin.eof()) {
+                break;
+            }
             std::cin.clear();
-            std::cin.ignore(10000, '\n');
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             std::cout << "Ошибка: введите номер пункта меню.\n";
             continue;
         }
@@ -419,14 +419,18 @@ int main() {
                 std::string str1;
                 std::string str2;
                 std::cout << "Введите два слова через пробел:\n";
-                std::cin >> str1 >> str2;
-                int distance = Levenshtein_distance(str1, str2);
-                cout << "Расстояние Левенштейна: " << distance << '\n';
+                if (std::cin >> str1 >> str2) {
+                    int distance = Levenshtein_distance(str1, str2);
+                    cout << "Расстояние Левенштейна: " << distance << '\n';
+                }
+                else {
+                    std::cout << "Ошибка: не удалось прочитать два слова.\n";
+                }
                 break;
             }
             case 0:{
                 std::cout << "Завершение программы";
-                break;
+                return 0;
             }
             default: {
                 std::cout << "Такого пункта меню нет.\n";

@@ -52,7 +52,7 @@ bool is_same_letters(const std::string &word) {
 }
 
 
-bool is_char_in_str(std::string str, char symbol) {
+bool is_char_in_str(const std::string &str, char symbol) {
     for (char c : str) {
         if (c == symbol) {
             return true;
@@ -78,7 +78,7 @@ std::string uppercase_first_letter(std::string word){
 }
 
 
-std::string delete_speci_chars(std::string word, std::string antipattern) {
+std::string delete_speci_chars(std::string word, const std::string &antipattern) {
     std::stringstream word_oss;
     for (char symbol : word) {
         if(!is_char_in_str(antipattern, symbol)) {
@@ -124,7 +124,7 @@ std::string move_digit_to_end(std::string word) {
 }
 
 
-std::vector<std::string> get_words(std::string text) {
+std::vector<std::string> get_words(const std::string &text) {
     std::vector<std::string> words;
     std::string word;
     int n = text.length();
@@ -143,6 +143,10 @@ std::vector<std::string> get_words(std::string text) {
             word_oss.str("");
         }
     }
+    word = word_oss.str();
+            if(!word.empty()) {
+                words.push_back(word);
+            } 
     return words;
 }
 
@@ -163,7 +167,7 @@ std::vector<std::string> get_words_sorted(std::vector<std::string> words) {
 }
 
 
-std::vector<std::string> get_words_reverse(std::vector<std::string> words) {
+std::vector<std::string> get_words_reverse(const std::vector<std::string> &words) {
     std::vector<std::string> new_words;
     int n = words.size();
     for (int i = n - 1; i >= 0; i--) {
@@ -173,7 +177,7 @@ std::vector<std::string> get_words_reverse(std::vector<std::string> words) {
 }
 
 
-std::vector<std::string> get_words_without_digit(std::vector<std::string> words) {
+std::vector<std::string> get_words_without_digit(const std::vector<std::string> &words) {
     std::vector<std::string> new_words;
     int n = words.size();
     for (int i = 0; i < n; i++) {
@@ -186,11 +190,11 @@ std::vector<std::string> get_words_without_digit(std::vector<std::string> words)
 }
 
 
-std::vector<std::string> get_words_same_letters(std::vector<std::string> words) {
+std::vector<std::string> get_words_same_letters(const std::vector<std::string> &words) {
     std::vector<std::string> new_words;
     int n = words.size();
     for (int i = 0; i < n; i++) {
-        std::string word = words[i];
+        const std::string &word = words[i];
         if (!is_alpha_in_word(word)){
             continue;
         }
@@ -202,11 +206,11 @@ std::vector<std::string> get_words_same_letters(std::vector<std::string> words) 
 }
 
 
-std::vector<std::string> get_words_first_letter_repeat(std::vector<std::string> words) {
+std::vector<std::string> get_words_first_letter_repeat(const std::vector<std::string> &words) {
     std::vector<std::string> new_words;
     int n = words.size();
     for (int i = 0; i < n; i++) {
-        std::string word = words[i];
+        const std::string &word = words[i];
         if (!is_alpha_in_word(word)){
             continue;
         }
@@ -318,7 +322,7 @@ std::vector<std::string> get_replaced_first_letter_to_uppercase(std::vector<std:
 }
 
 
-std::vector<std::string> get_deleted_specified_chars_from_words(std::vector<std::string> words, std::string antipattern) {
+std::vector<std::string> get_deleted_specified_chars_from_words(std::vector<std::string> words, const std::string &antipattern) {
     int n = words.size();
     for (int i = 0; i < n; i++) {
         words[i] = delete_speci_chars(words[i], antipattern);
